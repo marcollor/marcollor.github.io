@@ -23,7 +23,7 @@ const year = new Date().getFullYear();
     </div>
 
     {
-      profile && (
+      profile && (profile.github || profile.linkedin || profile.email) && (
         <SocialLinks github={profile.github} linkedin={profile.linkedin} email={profile.email} />
       )
     }

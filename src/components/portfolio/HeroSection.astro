@@ -63,7 +63,15 @@ if (!profile) {
         }
 
         <div class="hero__actions">
-          <SocialLinks github={profile.github} linkedin={profile.linkedin} email={profile.email} />
+          {
+            (profile.github || profile.linkedin || profile.email) && (
+              <SocialLinks
+                github={profile.github}
+                linkedin={profile.linkedin}
+                email={profile.email}
+              />
+            )
+          }
           <Button href="#about" variant="outline" size="sm"> More about me ↓ </Button>
         </div>
       </div>

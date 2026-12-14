@@ -30,7 +30,7 @@ const profile = defineCollection({
     tagline: z.string(),
     location: z.string().optional(),
     email: z.string().email().optional(),
-    github: z.string().url(),
+    github: z.string().url().optional(),
     linkedin: z.string().url().optional(),
     avatar: z.string().optional(),
     bio: z.array(z.string()),

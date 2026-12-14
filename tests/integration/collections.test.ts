@@ -28,7 +28,7 @@ describe('Content Collections — Data Validation', () => {
       expect(profile).toHaveProperty('role');
       expect(profile).toHaveProperty('tagline');
       if ('email' in profile) expect(profile.email).toMatch(/^[^@]+@[^@]+$/);
-      expect(profile).toHaveProperty('github');
+      if ('github' in profile) expect(profile.github).toMatch(/^https:\/\//);
       if ('linkedin' in profile) expect(profile.linkedin).toMatch(/^https:\/\//);
       expect(profile).toHaveProperty('bio');
       expect(profile).toHaveProperty('skills');

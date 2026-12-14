@@ -2,7 +2,6 @@
   name: marcollor
   role: Software Engineering and Mathematics
   tagline: Double-degree student at Universidad Autónoma de Madrid.
-  github: https://github.com/marcollor
   bio:
     - I study Mathematics and Computer Engineering at Universidad Autónoma de Madrid. I’m interested in software systems, numerical computing, and the mathematical foundations of machine learning.
     - In a team project for the GDG on Campus UAM Machine Learning Contest, we built a compact classifier for multichannel time series and ran inference natively in C on a CPU.
