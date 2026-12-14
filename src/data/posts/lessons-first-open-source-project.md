@@ -6,7 +6,7 @@ tags:
   - Open Source
   - Community
   - Career
-draft: false
+draft: true
 ---
 
 Publishing your first open-source project feels a lot like performing on stage for the first time. There's vulnerability in putting imperfect code out there for anyone to see, critique, and — hopefully — use.

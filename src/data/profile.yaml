@@ -1,23 +1,15 @@
 - id: marcollor
-  name: Marco Antonio Llorente Simón
+  name: marcollor
   role: Software Engineering and Mathematics
-  tagline: Building clean, accessible digital experiences with curiosity and craft.
-  location: Madrid, Spain
-  email: elena@example.dev
+  tagline: Double-degree student at Universidad Autónoma de Madrid.
   github: https://github.com/marcollor
-  linkedin: https://linkedin.com/in/marcollor
-  avatar: /avatar-placeholder.svg
   bio:
-    - "I'm a software engineer with a passion for the intersection of design and technology. I love crafting interfaces that feel intuitive and tools that make developers' lives easier."
-    - "Currently focused on frontend architecture, design systems, and creative coding. When I'm not writing code, you'll find me mentoring at local tech communities, experimenting with generative art, or hiking in the Sierra de Guadarrama."
+    - I study Mathematics and Computer Engineering at Universidad Autónoma de Madrid. I’m interested in software systems, numerical computing, and the mathematical foundations of machine learning.
+    - In a team project for the GDG on Campus UAM Machine Learning Contest, we built a compact classifier for multichannel time series and ran inference natively in C on a CPU.
   skills:
-    - TypeScript
-    - React
-    - Astro
-    - Node.js
+    - C
     - Python
-    - Figma
-    - Accessibility
-    - Design Systems
-    - Open Source
-    - Technical Writing
+    - Java
+    - SQL
+    - PyTorch
+    - ONNX

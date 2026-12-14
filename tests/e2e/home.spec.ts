@@ -20,16 +20,23 @@ test.describe('Homepage', () => {
     await expect(name).toContainText(profile.name);
   });
 
-  test('shows all main sections', async ({ page }) => {
+  test('shows real education and team project, without template sections', async ({ page }) => {
     await page.goto('/');
 
     // Verify key sections exist
     await expect(page.locator('#about')).toBeVisible();
-    await expect(page.locator('#experience')).toBeVisible();
     await expect(page.locator('#education')).toBeVisible();
-    await expect(page.locator('#volunteering')).toBeVisible();
     await expect(page.locator('#projects')).toBeVisible();
-    await expect(page.locator('#posts')).toBeVisible();
+    await expect(page.locator('#education')).toContainText('Universidad Autónoma de Madrid');
+    await expect(page.locator('#projects')).toContainText('TemporalCNN');
+    for (const section of ['experience', 'volunteering', 'posts']) {
+      await expect(page.locator('#' + section)).toHaveCount(0);
+    }
+    await expect(
+      page.locator(
+        'a[href^="mailto:"], a[href*="linkedin.com/in/"], .hero__avatar, .hero__location',
+      ),
+    ).toHaveCount(0);
   });
 
   test('navigation links work', async ({ page }) => {

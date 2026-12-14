@@ -6,7 +6,7 @@ tags:
   - Rust
   - Learning
   - Programming
-draft: false
+draft: true
 ---
 
 Learning a new language is always a mix of excitement and frustration. When I decided to pick up Rust, I gave myself a deadline: 30 days to go from zero to building something real. Here's how it went.

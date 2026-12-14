@@ -8,14 +8,14 @@ interface Props {
   institution: string;
   degree: string;
   field: string;
-  startDate: Date;
+  startDate?: Date;
   endDate?: Date;
   description?: string;
   details?: string[];
 }
 
 const { institution, degree, field, startDate, endDate, description, details } = Astro.props;
-const dateRange = formatDateRange(startDate, endDate);
+const dateRange = startDate ? formatDateRange(startDate, endDate) : undefined;
 ---
 
 <article class="edu-item">
@@ -25,7 +25,7 @@ const dateRange = formatDateRange(startDate, endDate);
     <header class="edu-item__header">
       <h3 class="edu-item__degree">{degree} in {field}</h3>
       <p class="edu-item__institution">{institution}</p>
-      <time class="edu-item__date">{dateRange}</time>
+      {dateRange && <span class="edu-item__date">{dateRange}</span>}
     </header>
 
     {description && <p class="edu-item__description">{description}</p>}

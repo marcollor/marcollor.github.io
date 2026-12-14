@@ -5,7 +5,6 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  // Replace with your actual deployed URL before publishing
-  site: 'https://your-portfolio.netlify.app',
+  site: 'https://marcollor.github.io',
   integrations: [mdx(), sitemap()],
 });

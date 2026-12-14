@@ -6,7 +6,7 @@ tags:
   - AI
   - Career
   - Reflections
-draft: false
+draft: true
 ---
 
 I started my professional career right when generative AI tools became mainstream. GitHub Copilot was already in my editor on day one. ChatGPT was a bookmark, not a novelty. For me, AI assistance isn't a disruption — it's the baseline.
