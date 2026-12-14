@@ -6,13 +6,14 @@
  */
 import SocialLinks from '../ui/SocialLinks.astro';
 import Button from '../ui/Button.astro';
-import { getCollection } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
 import { labels, type Language } from '../../utils/language';
 
 interface Props {
   language: Language;
 }
 const { language } = Astro.props;
+const selectedProject = await getEntry('projects', 'temporal-cnn');
 const t = labels[language];
 
 const profileEntries = await getCollection('profile');
@@ -80,9 +81,24 @@ const copy = language === 'es' ? profile.es : profile;
               />
             )
           }
-          <Button href="#about" variant="outline" size="sm"> {t.more} ↓ </Button>
+          <Button href="#about" variant="outline" size="sm" class="hero__more"> {t.more} ↓ </Button>
+          <div class="hero__review-actions">
+            <Button href="#projects">{t.reviewProjects}</Button>
+            <Button href="/curriculum.pdf" variant="outline">{t.reviewCV}</Button>
+          </div>
         </div>
       </div>
+
+      {
+        selectedProject?.data.repo && (
+          <aside class="hero__proof" aria-labelledby="featured-proof-title">
+            <p class="hero__proof-kicker">{t.featuredProject}</p>
+            <h2 id="featured-proof-title">TemporalCNN</h2>
+            <p>{t.featuredEvidence}</p>
+            <a href={selectedProject.data.repo}>{t.featuredLink}</a>
+          </aside>
+        )
+      }
     </div>
   </div>
 </section>

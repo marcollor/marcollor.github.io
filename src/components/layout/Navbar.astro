@@ -35,7 +35,11 @@ const currentPath = pathKey(Astro.url.pathname);
 <header class="navbar" role="banner">
   <nav class="navbar__inner" aria-label={t.navigation}>
     <div class="navbar__top-row">
-      <a href={pagePath(language, 'home')} class="navbar__logo" aria-label={t.home}>
+      <a
+        href={pagePath(language, 'home')}
+        class="navbar__logo"
+        aria-label={`${SITE_TITLE} · ${t.home}`}
+      >
         {SITE_TITLE.split('—')[0].trim()}
       </a>
 

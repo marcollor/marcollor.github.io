@@ -6,6 +6,7 @@
     - Python
     - PyTorch
     - ONNX Runtime
+  repo: https://github.com/marcollor/ml-contest-2026
   featured: true
   es:
     title: 'TemporalCNN: clasificación eficiente de series temporales en CPU'

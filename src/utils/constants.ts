@@ -21,6 +21,7 @@ export const THEMES = [
   { id: 'tinta', label: 'Tinta' },
   { id: 'bruma', label: 'Bruma' },
   { id: 'noche', label: 'Noche' },
+  { id: 'enfoque', label: 'Enfoque' },
 ] as const;
 
 export const DEFAULT_THEME = 'classic';
