@@ -27,7 +27,7 @@ export const THEMES = [
   { id: 'math', label: 'Math' },
 ] as const;
 
-export const DEFAULT_THEME = 'classic';
+export const DEFAULT_THEME = 'math';
 
 /** OG Image fallback */
 export const OG_IMAGE: string | undefined = undefined;

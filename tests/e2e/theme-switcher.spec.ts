@@ -58,6 +58,6 @@ test.describe('Theme Switcher', () => {
 
     // All sections should still be visible
     await expect(page.locator('#about')).toBeVisible();
-    await expect(page.locator('#experience')).toBeVisible();
+    await expect(page.locator('#projects')).toBeVisible();
   });
 });

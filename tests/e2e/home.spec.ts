@@ -29,6 +29,7 @@ test.describe('Homepage', () => {
     await expect(page.locator('#projects')).toBeVisible();
     await expect(page.locator('#education')).toContainText('Universidad Autónoma de Madrid');
     await expect(page.locator('#projects')).toContainText('TemporalCNN');
+    await expect(page.locator('#projects')).toContainText('Library REST API');
     for (const section of ['experience', 'volunteering', 'posts']) {
       await expect(page.locator('#' + section)).toHaveCount(0);
     }
