@@ -1,11 +1,11 @@
-- id: elena
-  name: Elena Navarro
-  role: Software Engineer & Creative Technologist
+- id: marcollor
+  name: Marco Antonio Llorente Simón
+  role: Software Engineering and Mathematics
   tagline: Building clean, accessible digital experiences with curiosity and craft.
   location: Madrid, Spain
   email: elena@example.dev
-  github: https://github.com/elenanavarro
-  linkedin: https://linkedin.com/in/elenanavarro
+  github: https://github.com/marcollor
+  linkedin: https://linkedin.com/in/marcollor
   avatar: /avatar-placeholder.svg
   bio:
     - "I'm a software engineer with a passion for the intersection of design and technology. I love crafting interfaces that feel intuitive and tools that make developers' lives easier."
