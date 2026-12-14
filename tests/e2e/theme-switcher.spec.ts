@@ -11,13 +11,17 @@ test('starts with Classic, offers only the three previews, and preserves a choic
   await expect(theme).toHaveValue('classic');
   await expect(theme.locator('option')).toHaveText(['Classic', 'Tinta', 'Bruma', 'Noche']);
 
-  const backgrounds = new Set<string>();
-  for (const id of ['classic', 'tinta', 'bruma', 'noche']) {
+  const backgrounds = {
+    classic: 'rgb(250, 248, 245)',
+    tinta: 'rgb(247, 248, 246)',
+    bruma: 'rgb(244, 249, 247)',
+    noche: 'rgb(17, 22, 38)',
+  };
+  for (const [id, background] of Object.entries(backgrounds)) {
     await theme.selectOption(id);
     await expect(html).toHaveAttribute('data-theme', id);
-    backgrounds.add(await page.evaluate(() => getComputedStyle(document.body).backgroundColor));
+    await expect(page.locator('body')).toHaveCSS('background-color', background);
   }
-  expect(backgrounds.size).toBe(4);
 
   await page.getByRole('link', { name: 'Español', exact: true }).click();
   await expect(html).toHaveAttribute('data-theme', 'noche');
