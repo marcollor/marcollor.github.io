@@ -13,9 +13,14 @@ interface Props {
   tags: string[];
   url?: string;
   repo?: string;
+  certificate?: string;
+  result?: string;
+  benchmark?: string;
 }
 
-const { language, title, description, tags, url, repo } = Astro.props;
+const { language, title, description, tags, url, repo, certificate, result, benchmark } =
+  Astro.props;
+const t = labels[language];
 ---
 
 <Card class="project-card" hoverable>
@@ -23,11 +28,37 @@ const { language, title, description, tags, url, repo } = Astro.props;
     <h3 class="project-card__title">{title}</h3>
     <p class="project-card__description">{description}</p>
 
+    {
+      (result || benchmark) && (
+        <dl class="project-card__evidence">
+          {result && (
+            <div>
+              <dt>{t.officialResult}</dt>
+              <dd>{result}</dd>
+            </div>
+          )}
+          {benchmark && (
+            <div>
+              <dt>{t.localBenchmark}</dt>
+              <dd>{benchmark}</dd>
+            </div>
+          )}
+        </dl>
+      )
+    }
+
     <div class="project-card__tags">
       {tags.map((tag) => <Tag>{tag}</Tag>)}
     </div>
 
     <div class="project-card__links">
+      {
+        certificate && (
+          <a href={certificate} class="project-card__link">
+            {t.certificate}
+          </a>
+        )
+      }
       {
         url && (
           <a href={url} target="_blank" rel="noopener noreferrer" class="project-card__link">
@@ -91,7 +122,27 @@ const { language, title, description, tags, url, repo } = Astro.props;
     gap: var(--space-3xs);
   }
 
+  .project-card__evidence {
+    display: grid;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-bg);
+  }
+
+  .project-card__evidence dt {
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-heading);
+  }
+
+  .project-card__evidence dd {
+    margin: 0.25rem 0 0;
+    color: var(--color-text);
+  }
+
   .project-card__links {
+    flex-wrap: wrap;
     display: flex;
     gap: var(--space-sm);
     margin-top: auto;

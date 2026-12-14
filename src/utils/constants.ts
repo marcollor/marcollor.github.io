@@ -15,16 +15,7 @@ export const NAV_LINKS = [
   { label: 'Projects', href: '/projects' },
 ] as const;
 
-/** Available themes — must match filenames in src/styles/themes/ */
-export const THEMES = [
-  { id: 'classic', label: 'Classic' },
-  { id: 'tinta', label: 'Tinta' },
-  { id: 'bruma', label: 'Bruma' },
-  { id: 'noche', label: 'Noche' },
-  { id: 'enfoque', label: 'Enfoque' },
-] as const;
-
-export const DEFAULT_THEME = 'classic';
+export const DEFAULT_THEME = 'enfoque';
 
 /** OG Image fallback */
 export const OG_IMAGE: string | undefined = undefined;

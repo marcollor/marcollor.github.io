@@ -5,7 +5,7 @@
  * Handles:
  * - HTML document structure
  * - SEO meta tags (title, description, Open Graph, Twitter Cards)
- * - CSS imports (base + all themes)
+ * - CSS imports (base + Enfoque)
  * - Navbar and Footer
  *
  * Every page should use this layout:
@@ -15,16 +15,11 @@
  */
 import Navbar from '../components/layout/Navbar.astro';
 import Footer from '../components/layout/Footer.astro';
-import ThemeSwitcher from '../components/ui/ThemeSwitcher.astro';
 import { labels, pagePath, type Language, type PortfolioPage } from '../utils/language';
-import { SITE_TITLE, SITE_DESCRIPTION, OG_IMAGE, DEFAULT_THEME, THEMES } from '../utils/constants';
+import { SITE_TITLE, SITE_DESCRIPTION, OG_IMAGE, DEFAULT_THEME } from '../utils/constants';
 
-// Import all styles — base + themes
+// Base styles and the active Enfoque design
 import '../styles/base.css';
-import '../styles/themes/classic.css';
-import '../styles/themes/tinta.css';
-import '../styles/themes/bruma.css';
-import '../styles/themes/noche.css';
 import '../styles/themes/enfoque.css';
 
 interface Props {
@@ -51,7 +46,6 @@ const origin = Astro.site ?? Astro.url;
 const canonical =
   canonicalURL ??
   (portfolioPage ? new URL(pagePath(language, portfolioPage), origin).href : Astro.url.href);
-const allowedThemes = THEMES.map(({ id }) => id);
 const pageTitle =
   portfolioPage === 'home'
     ? `${SITE_TITLE} · ${language === 'es' ? 'Portafolio' : 'Portfolio'}`
@@ -61,15 +55,16 @@ const pageTitle =
 ---
 
 <!doctype html>
-<html lang={language} data-theme={DEFAULT_THEME}>
+<html lang={language} data-theme={DEFAULT_THEME} data-color-mode="light">
   <head>
     <meta charset="utf-8" />
-    <script is:inline define:vars={{ allowedThemes }}>
+    <script is:inline>
       try {
-        const saved = sessionStorage.getItem('portfolio-theme-preview');
-        if (saved && allowedThemes.includes(saved)) document.documentElement.dataset.theme = saved;
+        if (localStorage.getItem('portfolio-color-mode') === 'dark') {
+          document.documentElement.dataset.colorMode = 'dark';
+        }
       } catch {
-        // The default theme works even when browser storage is unavailable.
+        // The default light palette works without browser storage.
       }
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -129,7 +124,6 @@ const pageTitle =
     <a href="#main-content" class="skip-to-content">{labels[language].skip}</a>
 
     <Navbar {language} {portfolioPage} />
-    <ThemeSwitcher {language} />
 
     <main id="main-content">
       <slot />

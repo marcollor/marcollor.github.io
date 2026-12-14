@@ -7,9 +7,14 @@
     - PyTorch
     - ONNX Runtime
   repo: https://github.com/marcollor/ml-contest-2026
+  certificate: https://gdguam.es/cert/6af8a10b7639f93d6f5d47df
+  result: '3rd place as a team · 85.5% accuracy · Over 10,000 samples/s'
+  benchmark: '91.65% accuracy on 20,000 held-out samples; 121.7 µs mean per prediction (preprocessing and inference, one CPU thread, three runs on WSL). This is separate from the contest result.'
   featured: true
   es:
     title: 'TemporalCNN: clasificación eficiente de series temporales en CPU'
+    result: '3.º por equipos · 85,5 % de acierto · Más de 10.000 muestras/s'
+    benchmark: '91,65 % de acierto en 20.000 muestras de validación y 121,7 µs de media por predicción (preprocesado e inferencia, un hilo de CPU, tres ejecuciones en WSL). Medición independiente del torneo.'
     description: 'Proyecto en equipo para el concurso de aprendizaje automático de GDG on Campus UAM. Entrenamos en PyTorch una CNN temporal de 7352 parámetros para clasificar series temporales multicanal, usamos ONNX como referencia numérica y ejecutamos la inferencia en C nativo con un solo hilo de CPU.'
 
 - id: library-microservices

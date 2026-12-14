@@ -13,7 +13,8 @@ interface Props {
   language: Language;
 }
 const { language } = Astro.props;
-const selectedProject = await getEntry('projects', 'temporal-cnn');
+const selectedProject = (await getEntry('projects', 'temporal-cnn'))?.data;
+const selectedResult = language === 'es' ? selectedProject?.es.result : selectedProject?.result;
 const t = labels[language];
 
 const profileEntries = await getCollection('profile');
@@ -90,12 +91,12 @@ const copy = language === 'es' ? profile.es : profile;
       </div>
 
       {
-        selectedProject?.data.repo && (
+        selectedProject?.repo && (
           <aside class="hero__proof" aria-labelledby="featured-proof-title">
             <p class="hero__proof-kicker">{t.featuredProject}</p>
             <h2 id="featured-proof-title">TemporalCNN</h2>
-            <p>{t.featuredEvidence}</p>
-            <a href={selectedProject.data.repo}>{t.featuredLink}</a>
+            {selectedResult && <p>{selectedResult}</p>}
+            <a href={selectedProject.repo}>{t.featuredLink}</a>
           </aside>
         )
       }

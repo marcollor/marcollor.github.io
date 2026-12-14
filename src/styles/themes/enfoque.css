@@ -169,9 +169,9 @@ html[data-theme='enfoque'] .project-card__link {
 }
 
 html[data-theme='enfoque'] :is(a, button, select):focus-visible {
-  outline: 3px solid #005e57;
+  outline: 3px solid var(--color-accent);
   outline-offset: 3px;
-  box-shadow: 0 0 0 3px #ffffff;
+  box-shadow: 0 0 0 3px var(--color-bg);
 }
 
 html[data-theme='enfoque'] :is(.card, .btn) {
@@ -188,7 +188,48 @@ html[data-theme='enfoque'] :is(.card--hoverable, .btn):hover {
     --color-bg-alt: #ffffff;
   }
 
-  html[data-theme='enfoque'] :is(.navbar, .theme-switcher, .hero__review-actions) {
+  html[data-theme='enfoque'] :is(.navbar, .hero__review-actions) {
     display: none;
+  }
+}
+
+/* The same layout in dark mode: only semantic palette values change. */
+html[data-theme='enfoque'][data-color-mode='dark'] {
+  color-scheme: dark;
+  --color-bg: #101923;
+  --color-bg-alt: #1d2c39;
+  --color-text: #e0eaf0;
+  --color-text-muted: #a9bdc9;
+  --color-heading: #f0f7fb;
+  --color-card: #172530;
+  --color-card-hover: #1d3040;
+  --color-border: #648291;
+  --color-nav: #13202b;
+  --color-accent: #87e2cc;
+  --color-accent-hover: #b6f0e2;
+  --color-accent-text: #102821;
+  --color-accent-subtle: #1c3c39;
+  --timeline-color: #648291;
+  --badge-bg: #1c3c39;
+  --badge-text: #c1efe2;
+  --tag-bg: #213543;
+  --tag-text: #ddeaf0;
+}
+
+@media print {
+  html[data-theme='enfoque'][data-color-mode='dark'] {
+    color-scheme: light;
+    --color-bg: #ffffff;
+    --color-bg-alt: #ffffff;
+    --color-card: #ffffff;
+    --color-text: #263b4b;
+    --color-text-muted: #4a606e;
+    --color-heading: #14283a;
+    --color-accent: #005e57;
+    --color-border: #8ca4af;
+    --badge-bg: #e1efec;
+    --badge-text: #164b42;
+    --tag-bg: #e7eef2;
+    --tag-text: #263b4b;
   }
 }

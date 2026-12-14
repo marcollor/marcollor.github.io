@@ -13,6 +13,10 @@ export const pathKey = (path: string) => path.replace(/\/$/, '') || '/';
 export const labels = {
   en: {
     home: 'Home',
+    darkMode: 'Dark mode',
+    officialResult: 'Contest result',
+    localBenchmark: 'Local benchmark',
+    certificate: 'Official certificate',
     projects: 'Projects',
     about: 'About',
     interests: 'Interests and tools',
@@ -30,7 +34,6 @@ export const labels = {
     reviewProjects: 'View projects',
     reviewCV: 'Open CV (PDF)',
     featuredProject: 'Featured project',
-    featuredEvidence: '7,352 parameters · Native C inference on one CPU thread',
     featuredLink: 'View code and evaluation',
     reserved: 'All rights reserved.',
     built: 'Built with',
@@ -41,6 +44,10 @@ export const labels = {
   },
   es: {
     home: 'Inicio',
+    darkMode: 'Modo oscuro',
+    officialResult: 'Resultado del torneo',
+    localBenchmark: 'Prueba local',
+    certificate: 'Certificado oficial',
     projects: 'Proyectos',
     about: 'Sobre mí',
     interests: 'Intereses y herramientas',
@@ -59,7 +66,6 @@ export const labels = {
     reviewProjects: 'Ver proyectos',
     reviewCV: 'Abrir CV (PDF)',
     featuredProject: 'Proyecto destacado',
-    featuredEvidence: '7.352 parámetros · Inferencia en C nativo con un hilo de CPU',
     featuredLink: 'Ver código y evaluación',
     reserved: 'Todos los derechos reservados.',
     built: 'Hecho con',

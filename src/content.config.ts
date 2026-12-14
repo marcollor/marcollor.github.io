@@ -102,7 +102,15 @@ const projects = defineCollection({
     repo: z.string().url().optional(),
     image: z.string().optional(),
     featured: z.boolean().default(false),
-    es: z.object({ title: z.string(), description: z.string() }),
+    certificate: z.string().url().optional(),
+    result: z.string().optional(),
+    benchmark: z.string().optional(),
+    es: z.object({
+      title: z.string(),
+      description: z.string(),
+      result: z.string().optional(),
+      benchmark: z.string().optional(),
+    }),
   }),
 });
 

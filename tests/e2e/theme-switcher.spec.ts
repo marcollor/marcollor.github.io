@@ -1,66 +1,55 @@
 import { test, expect } from '@playwright/test';
 
-test('starts with Classic, offers only the three previews, and preserves a choice across languages', async ({
+test('defaults to light Enfoque with one color toggle and ignores old previews', async ({
   page,
 }) => {
-  await page.addInitScript(() => localStorage.setItem('portfolio-theme', 'math'));
-  await page.goto('/?theme=math');
+  await page.addInitScript(() => sessionStorage.setItem('portfolio-theme-preview', 'classic'));
+  await page.goto('/?theme=classic');
   const html = page.locator('html');
-  const theme = page.getByRole('combobox', { name: 'Theme' });
-  await expect(html).toHaveAttribute('data-theme', 'classic');
-  await expect(theme).toHaveValue('classic');
-  await expect(theme.locator('option')).toHaveText([
-    'Classic',
-    'Tinta',
-    'Bruma',
-    'Noche',
-    'Enfoque',
-  ]);
+  const mode = page.getByRole('button', { name: 'Dark mode', exact: true });
+  await expect(html).toHaveAttribute('data-theme', 'enfoque');
+  await expect(html).toHaveAttribute('data-color-mode', 'light');
+  await expect(mode).toHaveCount(1);
+  await expect(mode).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.getByRole('combobox')).toHaveCount(0);
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(245, 248, 250)');
 
-  const backgrounds = {
-    classic: 'rgb(250, 248, 245)',
-    tinta: 'rgb(247, 248, 246)',
-    bruma: 'rgb(244, 249, 247)',
-    noche: 'rgb(17, 22, 38)',
-    enfoque: 'rgb(245, 248, 250)',
-  };
-  for (const [id, background] of Object.entries(backgrounds)) {
-    await theme.selectOption(id);
-    await expect(html).toHaveAttribute('data-theme', id);
-    await expect(page.locator('body')).toHaveCSS('background-color', background);
-  }
-
-  await theme.selectOption('noche');
+  await mode.focus();
+  await page.keyboard.press('Space');
+  await expect(mode).toHaveAttribute('aria-pressed', 'true');
+  await expect(html).toHaveAttribute('data-color-mode', 'dark');
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(16, 25, 35)');
+  await page.reload();
+  await expect(mode).toHaveAttribute('aria-pressed', 'true');
   await page.getByRole('link', { name: 'Español', exact: true }).click();
-  await expect(html).toHaveAttribute('data-theme', 'noche');
-  const localizedTheme = page.getByRole('combobox', { name: 'Tema' });
-  await expect(localizedTheme).toHaveValue('noche');
-  await localizedTheme.selectOption('classic');
-  await expect(html).toHaveAttribute('data-theme', 'classic');
+  const localizedMode = page.getByRole('button', { name: 'Modo oscuro', exact: true });
+  await expect(localizedMode).toHaveAttribute('aria-pressed', 'true');
+  await localizedMode.click();
+  await expect(localizedMode).toHaveAttribute('aria-pressed', 'false');
+  await expect(html).toHaveAttribute('data-color-mode', 'light');
 });
 
-test('Enfoque shows actionable proof in both languages and keeps Classic unchanged', async ({
+test('puts the mode button right of the language and exposes official and local results separately', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 320, height: 720 });
   await page.goto('/');
-  const proof = page.locator('.hero__proof');
-  await expect(proof).toBeHidden();
-  await page.getByRole('combobox', { name: 'Theme' }).selectOption('enfoque');
-  await expect(proof).toBeVisible();
-  await expect(proof.getByRole('heading', { name: 'TemporalCNN' })).toBeVisible();
-  await expect(proof.getByRole('link', { name: 'View code and evaluation' })).toHaveAttribute(
-    'href',
-    'https://github.com/marcollor/ml-contest-2026',
-  );
+  const mode = page.getByRole('button', { name: 'Dark mode', exact: true });
+  const locale = page.getByRole('link', { name: 'Español', exact: true });
+  await expect(mode).toBeVisible();
+  expect((await mode.boundingBox())!.x).toBeGreaterThan((await locale.boundingBox())!.x);
+  await expect(page.locator('.hero__proof')).toContainText('85.5% accuracy');
   await expect(page.getByRole('link', { name: 'Open CV (PDF)' })).toHaveAttribute(
     'href',
     '/curriculum.pdf',
   );
   await page.getByRole('link', { name: 'View projects' }).click();
   await expect(page).toHaveURL(/#projects$/);
+  await expect(page.locator('#projects')).toContainText('Local benchmark');
+  await expect(page.locator('#projects')).toContainText('121.7 µs');
+  await expect(page.getByRole('link', { name: 'Official certificate' })).toHaveAttribute(
+    'href',
+    'https://gdguam.es/cert/6af8a10b7639f93d6f5d47df',
+  );
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
-  await page.getByRole('link', { name: 'Español', exact: true }).click();
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'enfoque');
-  await expect(page.getByRole('link', { name: 'Ver código y evaluación' })).toBeVisible();
 });

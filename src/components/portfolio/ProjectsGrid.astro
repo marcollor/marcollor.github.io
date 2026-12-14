@@ -31,6 +31,9 @@ const items = featured ? allProjects.filter((p) => p.data.featured) : allProject
         tags={project.data.tags}
         url={project.data.url}
         repo={project.data.repo}
+        certificate={project.data.certificate}
+        result={language === 'es' ? project.data.es.result : project.data.result}
+        benchmark={language === 'es' ? project.data.es.benchmark : project.data.benchmark}
       />
     ))
   }

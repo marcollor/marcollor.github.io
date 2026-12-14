@@ -83,18 +83,56 @@ const currentPath = pathKey(Astro.url.pathname);
         }
       </ul>
     </div>
-    {
-      portfolioPage && (
-        <a
-          class="navbar__language"
-          href={pagePath(targetLanguage, portfolioPage)}
-          lang={targetLanguage}
-          hreflang={targetLanguage}
+    <div class="navbar__controls">
+      {
+        portfolioPage && (
+          <a
+            class="navbar__language"
+            href={pagePath(targetLanguage, portfolioPage)}
+            lang={targetLanguage}
+            hreflang={targetLanguage}
+          >
+            {labels[targetLanguage].languageName}
+          </a>
+        )
+      }
+      <button
+        type="button"
+        class="navbar__mode"
+        data-color-toggle
+        aria-label={t.darkMode}
+        title={t.darkMode}
+        aria-pressed="false"
+        hidden
+      >
+        <svg
+          class="navbar__moon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
         >
-          {labels[targetLanguage].languageName}
-        </a>
-      )
-    }
+          <path d="M20.9 13.35A9 9 0 1 1 10.65 3.1a7 7 0 0 0 10.25 10.25Z"></path>
+        </svg>
+        <svg
+          class="navbar__sun"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="4"></circle>
+          <path
+            d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42"
+          ></path>
+        </svg>
+      </button>
+    </div>
   </nav>
 </header>
 
@@ -174,13 +212,20 @@ const currentPath = pathKey(Astro.url.pathname);
     text-underline-offset: 0.15em;
   }
 
-  .navbar__language {
+  .navbar__controls {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xs);
     order: 4;
+    margin-inline-start: var(--space-xs);
+  }
+
+  .navbar__language,
+  .navbar__mode:not([hidden]) {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     min-height: 2.5rem;
-    margin-inline-start: var(--space-xs);
     padding-inline: var(--space-xs);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
@@ -190,9 +235,30 @@ const currentPath = pathKey(Astro.url.pathname);
     white-space: nowrap;
   }
 
-  .navbar__language:hover {
+  .navbar__language:hover,
+  .navbar__mode:hover {
     color: var(--color-accent);
     background: var(--color-bg-alt);
+  }
+
+  .navbar__mode {
+    min-width: 2.5rem;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .navbar__mode svg {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  .navbar__mode .navbar__sun,
+  .navbar__mode[aria-pressed='true'] .navbar__moon {
+    display: none;
+  }
+
+  .navbar__mode[aria-pressed='true'] .navbar__sun {
+    display: block;
   }
 
   /* Desktop menu */
@@ -340,7 +406,7 @@ const currentPath = pathKey(Astro.url.pathname);
     .navbar__top-row {
       grid-area: 1 / 1;
     }
-    .navbar__language {
+    .navbar__controls {
       grid-area: 1 / 2;
     }
     .navbar__references {
@@ -408,6 +474,40 @@ const currentPath = pathKey(Astro.url.pathname);
     });
   }
 
+  function initColorMode() {
+    const control = document.querySelector<HTMLButtonElement>('[data-color-toggle]');
+    if (!control || !control.hidden) return;
+    const root = document.documentElement;
+
+    const setDark = (dark: boolean) => {
+      root.dataset.colorMode = dark ? 'dark' : 'light';
+      control.setAttribute('aria-pressed', String(dark));
+    };
+
+    setDark(root.dataset.colorMode === 'dark');
+    control.hidden = false;
+    control.addEventListener('click', () => {
+      const dark = root.dataset.colorMode !== 'dark';
+      setDark(dark);
+      try {
+        localStorage.setItem('portfolio-color-mode', dark ? 'dark' : 'light');
+      } catch {
+        // The button also works when storage is disabled.
+      }
+    });
+
+    window.addEventListener('pageshow', (event) => {
+      if (!event.persisted) return;
+      try {
+        setDark(localStorage.getItem('portfolio-color-mode') === 'dark');
+      } catch {
+        // Retain the current appearance.
+      }
+    });
+  }
+
   initNavbar();
+  initColorMode();
   document.addEventListener('astro:after-swap', initNavbar);
+  document.addEventListener('astro:after-swap', initColorMode);
 </script>
