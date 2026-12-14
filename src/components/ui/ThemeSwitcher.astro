@@ -1,145 +1,84 @@
 ---
-/**
- * ThemeSwitcher — Lets users toggle between visual themes.
- *
- * Themes are defined in src/styles/themes/ and listed in src/utils/constants.ts.
- * The selected theme is persisted in localStorage and can be overridden
- * with a ?theme= query parameter (useful for sharing demos).
- *
- * No framework needed — pure vanilla JS.
- */
-import { THEMES } from '../../utils/constants';
+import { DEFAULT_THEME, THEMES } from '../../utils/constants';
+import type { Language } from '../../utils/language';
+
+interface Props {
+  language: Language;
+}
+
+const { language } = Astro.props;
+const label = language === 'es' ? 'Tema' : 'Theme';
 ---
 
-<div class="theme-switcher" role="radiogroup" aria-label="Choose color theme">
-  {
-    THEMES.map((theme) => (
-      <button
-        class="theme-switcher__btn"
-        data-set-theme={theme.id}
-        aria-label={`Switch to ${theme.label} theme`}
-      >
-        <span class="theme-switcher__dot" />
-        <span class="theme-switcher__label">{theme.label}</span>
-      </button>
-    ))
-  }
-</div>
+<label class="theme-switcher">
+  <span>{label}</span>
+  <select data-theme-select>
+    {
+      THEMES.map(({ id, label }) => (
+        <option value={id} selected={id === DEFAULT_THEME}>
+          {label}
+        </option>
+      ))
+    }
+  </select>
+</label>
 
 <style>
   .theme-switcher {
     display: flex;
     align-items: center;
-    gap: var(--space-3xs);
-    padding: var(--space-3xs);
-    background: var(--color-bg-alt);
-    border-radius: var(--radius-full);
-    border: 1px solid var(--color-border);
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .theme-switcher__btn {
-    display: flex;
-    align-items: center;
-    gap: 0.35em;
-    padding: 0.3em 0.7em;
-    font-size: var(--font-size-xs);
-    font-weight: var(--font-weight-medium);
+    justify-content: flex-end;
+    gap: var(--space-2xs);
+    max-width: var(--max-width);
+    margin-inline: auto;
+    padding: var(--space-xs) var(--space-md) 0;
+    font-size: var(--font-size-sm);
     color: var(--color-text-muted);
-    background: transparent;
-    border: none;
-    border-radius: var(--radius-full);
-    cursor: pointer;
-    transition:
-      background-color var(--transition-fast),
-      color var(--transition-fast);
   }
 
-  .theme-switcher__btn:hover {
+  .theme-switcher select {
+    min-height: 2.5rem;
+    padding-inline: var(--space-xs);
+    font: inherit;
     color: var(--color-text);
-  }
-
-  .theme-switcher__btn[aria-checked='true'] {
-    background: var(--color-card);
-    color: var(--color-accent);
-    box-shadow: var(--shadow-sm);
-  }
-
-  .theme-switcher__dot {
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 50%;
-    background: currentColor;
-    opacity: 0.5;
-    transition: opacity var(--transition-fast);
-  }
-
-  .theme-switcher__btn[aria-checked='true'] .theme-switcher__dot {
-    opacity: 1;
-  }
-
-  .theme-switcher__label {
-    display: none;
-  }
-
-  @media (min-width: 640px) {
-    .theme-switcher__label {
-      display: inline;
-    }
+    background-color: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    cursor: pointer;
   }
 </style>
 
 <script>
-  import { DEFAULT_THEME } from '../../utils/constants';
+  import { THEMES } from '../../utils/constants';
 
-  /**
-   * Theme Switcher Logic
-   *
-   * Priority:
-   *   1. ?theme= query param (overrides everything, also saves to localStorage)
-   *   2. localStorage value
-   *   3. DEFAULT_THEME, from src/utils/constants.ts
-   */
-  function initThemeSwitcher() {
-    const DEFAULT = DEFAULT_THEME;
-    const STORAGE_KEY = 'portfolio-theme';
+  const allowed = new Set<string>(THEMES.map(({ id }) => id));
+  const select = document.querySelector<HTMLSelectElement>('[data-theme-select]');
 
-    // Determine initial theme
-    const params = new URLSearchParams(window.location.search);
-    const paramTheme = params.get('theme');
-    const storedTheme = localStorage.getItem(STORAGE_KEY);
-    const theme = paramTheme || storedTheme || DEFAULT;
+  if (select) {
+    const sync = () => {
+      const current = document.documentElement.dataset.theme;
+      if (current && allowed.has(current)) select.value = current;
+    };
+    sync();
 
-    // Apply theme
-    applyTheme(theme);
-
-    // Set up buttons
-    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-set-theme]');
-    buttons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const newTheme = btn.getAttribute('data-set-theme');
-        if (newTheme) {
-          applyTheme(newTheme);
-        }
-      });
+    select.addEventListener('change', () => {
+      if (!allowed.has(select.value)) return;
+      document.documentElement.dataset.theme = select.value;
+      try {
+        sessionStorage.setItem('portfolio-theme-preview', select.value);
+      } catch {
+        // Preview still works on this page if browser storage is unavailable.
+      }
     });
-
-    function applyTheme(t: string) {
-      document.documentElement.setAttribute('data-theme', t);
-      localStorage.setItem(STORAGE_KEY, t);
-
-      // Update ARIA states on buttons
-      const allButtons = document.querySelectorAll<HTMLButtonElement>('[data-set-theme]');
-      allButtons.forEach((btn) => {
-        const isActive = btn.getAttribute('data-set-theme') === t;
-        btn.setAttribute('aria-checked', String(isActive));
-        btn.setAttribute('role', 'radio');
-      });
-    }
+    window.addEventListener('pageshow', (event) => {
+      if (!event.persisted) return;
+      try {
+        const saved = sessionStorage.getItem('portfolio-theme-preview');
+        if (saved && allowed.has(saved)) document.documentElement.dataset.theme = saved;
+      } catch {
+        // Keep the theme already shown when browser storage is unavailable.
+      }
+      sync();
+    });
   }
-
-  // Run on initial load and on Astro page transitions (if any)
-  initThemeSwitcher();
-  document.addEventListener('astro:after-swap', initThemeSwitcher);
 </script>

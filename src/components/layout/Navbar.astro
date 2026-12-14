@@ -7,21 +7,41 @@
  * - Responsive: collapses to a hamburger menu on mobile
  * - Uses vanilla JS for the mobile toggle (no frameworks)
  */
-import { NAV_LINKS, SITE_TITLE } from '../../utils/constants';
+import { SITE_TITLE } from '../../utils/constants';
+import {
+  labels,
+  otherLanguage,
+  pagePath,
+  pathKey,
+  type Language,
+  type PortfolioPage,
+} from '../../utils/language';
 
-const currentPath = Astro.url.pathname;
+interface Props {
+  language: Language;
+  portfolioPage?: PortfolioPage;
+}
+const { language, portfolioPage } = Astro.props;
+const t = labels[language];
+const targetLanguage = otherLanguage(language);
+const links = (['home', 'projects'] as const).map((page) => ({
+  href: pagePath(language, page),
+  label: t[page],
+}));
+
+const currentPath = pathKey(Astro.url.pathname);
 ---
 
 <header class="navbar" role="banner">
-  <nav class="navbar__inner" aria-label="Main navigation">
+  <nav class="navbar__inner" aria-label={t.navigation}>
     <div class="navbar__top-row">
-      <a href="/" class="navbar__logo" aria-label="Home">
+      <a href={pagePath(language, 'home')} class="navbar__logo" aria-label={t.home}>
         {SITE_TITLE.split('—')[0].trim()}
       </a>
 
       <button
         class="navbar__toggle"
-        aria-label="Toggle navigation menu"
+        aria-label={t.menu}
         aria-expanded="false"
         aria-controls="nav-menu"
       >
@@ -29,10 +49,11 @@ const currentPath = Astro.url.pathname;
       </button>
     </div>
 
-    <ul class="navbar__references" aria-label="Profile links">
+    <ul class="navbar__references" aria-label={t.profileLinks}>
       <li>
         <a class="navbar__reference navbar__reference--cv" href="/curriculum.pdf" lang="es"
-          >Currículum</a>
+          >Currículum</a
+        >
       </li>
       <li><a class="navbar__reference" href="https://linkedin.com/in/marcollor">LinkedIn</a></li>
       <li><a class="navbar__reference" href="https://github.com/marcollor">GitHub</a></li>
@@ -41,12 +62,15 @@ const currentPath = Astro.url.pathname;
     <div class="navbar__menu" id="nav-menu">
       <ul class="navbar__links">
         {
-          NAV_LINKS.map((link) => (
+          links.map((link) => (
             <li>
               <a
                 href={link.href}
-                class:list={['navbar__link', { 'navbar__link--active': currentPath === link.href }]}
-                aria-current={currentPath === link.href ? 'page' : undefined}
+                class:list={[
+                  'navbar__link',
+                  { 'navbar__link--active': currentPath === pathKey(link.href) },
+                ]}
+                aria-current={currentPath === pathKey(link.href) ? 'page' : undefined}
               >
                 {link.label}
               </a>
@@ -55,6 +79,18 @@ const currentPath = Astro.url.pathname;
         }
       </ul>
     </div>
+    {
+      portfolioPage && (
+        <a
+          class="navbar__language"
+          href={pagePath(targetLanguage, portfolioPage)}
+          lang={targetLanguage}
+          hreflang={targetLanguage}
+        >
+          {labels[targetLanguage].languageName}
+        </a>
+      )
+    }
   </nav>
 </header>
 
@@ -132,6 +168,27 @@ const currentPath = Astro.url.pathname;
   .navbar__reference:hover {
     text-decoration: underline;
     text-underline-offset: 0.15em;
+  }
+
+  .navbar__language {
+    order: 4;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.5rem;
+    margin-inline-start: var(--space-xs);
+    padding-inline: var(--space-xs);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    color: var(--color-text);
+    font-size: var(--font-size-sm);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .navbar__language:hover {
+    color: var(--color-accent);
+    background: var(--color-bg-alt);
   }
 
   /* Desktop menu */
@@ -270,7 +327,23 @@ const currentPath = Astro.url.pathname;
     }
 
     .navbar__inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
       padding-block: var(--space-xs);
+    }
+
+    .navbar__top-row {
+      grid-area: 1 / 1;
+    }
+    .navbar__language {
+      grid-area: 1 / 2;
+    }
+    .navbar__references {
+      grid-area: 2 / 1 / 3 / -1;
+    }
+    .navbar__menu {
+      grid-area: 3 / 1 / 4 / -1;
     }
 
     .navbar__toggle {

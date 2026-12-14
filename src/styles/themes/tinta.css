@@ -1,0 +1,45 @@
+/* Tinta: ivory paper, ink-blue typography and fine rules. */
+[data-theme='tinta'] {
+  color-scheme: light;
+  --color-bg: #f7f8f6;
+  --color-bg-alt: #e8eef1;
+  --color-text: #263547;
+  --color-text-muted: #526174;
+  --color-heading: #142438;
+  --color-card: #ffffff;
+  --color-card-hover: #ffffff;
+  --color-border: #bfcbd3;
+  --color-nav: rgb(247 248 246 / 94%);
+  --color-accent: #1f5371;
+  --color-accent-hover: #173c55;
+  --color-accent-text: #ffffff;
+  --color-accent-subtle: #e4edf3;
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+  --radius-sm: 0.125rem;
+  --radius-md: 0.25rem;
+  --radius-lg: 0.375rem;
+  --hero-gradient: none;
+  --card-border-width: 1px;
+  --timeline-color: #9fb3c1;
+  --badge-bg: #e8eef1;
+  --badge-text: #264154;
+  --tag-bg: #e8eef1;
+  --tag-text: #264154;
+  --nav-blur: blur(12px);
+}
+
+[data-theme='tinta'] .hero__content {
+  border-inline-start: 3px solid var(--color-accent);
+  padding-inline-start: clamp(0.75rem, 3vw, 2rem);
+}
+
+[data-theme='tinta'] .hero__name {
+  letter-spacing: -0.055em;
+}
+
+[data-theme='tinta'] .section__title {
+  padding-block-end: 0.4rem;
+  border-block-end: 1px solid var(--color-border);
+}

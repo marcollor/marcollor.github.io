@@ -1,0 +1,39 @@
+/* Noche: matte midnight, lavender accents and restrained borders. */
+[data-theme='noche'] {
+  color-scheme: dark;
+  --color-bg: #111626;
+  --color-bg-alt: #1a2135;
+  --color-text: #d7dfee;
+  --color-text-muted: #aab8d2;
+  --color-heading: #f5f7ff;
+  --color-card: #1b2337;
+  --color-card-hover: #222c43;
+  --color-border: #3b4865;
+  --color-nav: rgb(17 22 38 / 94%);
+  --color-accent: #c3b9ff;
+  --color-accent-hover: #e2dcff;
+  --color-accent-text: #1b1638;
+  --color-accent-subtle: #29274a;
+  --shadow-sm: none;
+  --shadow-md: 0 8px 24px rgb(0 0 0 / 18%);
+  --shadow-lg: 0 12px 36px rgb(0 0 0 / 23%);
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --hero-gradient: radial-gradient(ellipse at 24% 0%, #29274a 0%, transparent 65%);
+  --card-border-width: 1px;
+  --timeline-color: #657393;
+  --badge-bg: #282f49;
+  --badge-text: #e0dcff;
+  --tag-bg: #262e46;
+  --tag-text: #dbe3ff;
+  --nav-blur: blur(12px);
+}
+
+[data-theme='noche'] .hero__role {
+  letter-spacing: 0.025em;
+}
+
+[data-theme='noche'] .card {
+  border-block-start-color: #756aa2;
+}

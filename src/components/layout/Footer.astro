@@ -5,6 +5,13 @@
 import SocialLinks from '../ui/SocialLinks.astro';
 import { getCollection } from 'astro:content';
 import { SITE_TITLE } from '../../utils/constants';
+import { labels, type Language } from '../../utils/language';
+
+interface Props {
+  language: Language;
+}
+const { language } = Astro.props;
+const t = labels[language];
 
 const profileEntries = await getCollection('profile');
 const profile = profileEntries[0]?.data;
@@ -16,10 +23,11 @@ const year = new Date().getFullYear();
     <div class="footer__left">
       <p class="footer__copyright">
         &copy; {year}
-        {SITE_TITLE.split('—')[0].trim()}. All rights reserved.
+        {SITE_TITLE.split('—')[0].trim()}. {t.reserved}
       </p>
       <p class="footer__built">
-        Built with <a href="https://astro.build" target="_blank" rel="noopener noreferrer">Astro</a>
+        {t.built}
+        <a href="https://astro.build" target="_blank" rel="noopener noreferrer">Astro</a>
       </p>
     </div>
 

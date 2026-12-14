@@ -35,6 +35,7 @@ const profile = defineCollection({
     avatar: z.string().optional(),
     bio: z.array(z.string()),
     skills: z.array(z.string()),
+    es: z.object({ role: z.string(), tagline: z.string(), bio: z.array(z.string()) }),
   }),
 });
 
@@ -65,6 +66,12 @@ const education = defineCollection({
     endDate: z.coerce.date().optional(),
     description: z.string().optional(),
     details: z.array(z.string()).optional(),
+    es: z.object({
+      degree: z.string(),
+      field: z.string(),
+      description: z.string().optional(),
+      details: z.array(z.string()).optional(),
+    }),
   }),
 });
 
@@ -95,6 +102,7 @@ const projects = defineCollection({
     repo: z.string().url().optional(),
     image: z.string().optional(),
     featured: z.boolean().default(false),
+    es: z.object({ title: z.string(), description: z.string() }),
   }),
 });
 

@@ -14,3 +14,9 @@
     - Docker Compose
     - Nginx
     - MongoDB
+  es:
+    role: Ingeniería de software y matemáticas
+    tagline: Estudiante de Matemáticas e Ingeniería Informática en la UAM.
+    bio:
+      - Estudio Matemáticas e Ingeniería Informática en la Universidad Autónoma de Madrid. Me interesan los sistemas informáticos, la computación numérica y los fundamentos matemáticos del aprendizaje automático.
+      - Entre mis proyectos en equipo hay un clasificador ligero de series temporales con inferencia nativa en C y una API de biblioteca basada en microservicios desplegados en contenedores.

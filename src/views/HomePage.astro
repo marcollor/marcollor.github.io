@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/layout/Section.astro';
+import HeroSection from '../components/portfolio/HeroSection.astro';
+import AboutSection from '../components/portfolio/AboutSection.astro';
+import EducationList from '../components/portfolio/EducationList.astro';
+import ProjectsGrid from '../components/portfolio/ProjectsGrid.astro';
+import { labels, type Language } from '../utils/language';
+
+interface Props {
+  language: Language;
+}
+const { language } = Astro.props;
+const t = labels[language];
+---
+
+<BaseLayout language={language} portfolioPage="home">
+  <HeroSection {language} />
+  <Section id="about" title={t.about} subtitle={t.interests}>
+    <AboutSection {language} />
+  </Section>
+  <Section id="education" title={t.education}>
+    <EducationList {language} />
+  </Section>
+  <Section id="projects" title={t.projects} subtitle={t.selected}>
+    <ProjectsGrid featured {language} />
+  </Section>
+</BaseLayout>

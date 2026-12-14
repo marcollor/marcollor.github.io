@@ -3,8 +3,10 @@
  * EducationItem — A single education entry.
  */
 import { formatDateRange } from '../../utils/formatDate';
+import type { Language } from '../../utils/language';
 
 interface Props {
+  language: Language;
   institution: string;
   degree: string;
   field: string;
@@ -14,8 +16,11 @@ interface Props {
   details?: string[];
 }
 
-const { institution, degree, field, startDate, endDate, description, details } = Astro.props;
-const dateRange = startDate ? formatDateRange(startDate, endDate) : undefined;
+const { language, institution, degree, field, startDate, endDate, description, details } =
+  Astro.props;
+const dateRange = startDate
+  ? formatDateRange(startDate, endDate, 'short', language === 'es' ? 'es-ES' : 'en-US')
+  : undefined;
 ---
 
 <article class="edu-item">
@@ -23,7 +28,7 @@ const dateRange = startDate ? formatDateRange(startDate, endDate) : undefined;
 
   <div class="edu-item__content">
     <header class="edu-item__header">
-      <h3 class="edu-item__degree">{degree} in {field}</h3>
+      <h3 class="edu-item__degree">{degree} {language === 'es' ? 'en' : 'in'} {field}</h3>
       <p class="edu-item__institution">{institution}</p>
       {dateRange && <span class="edu-item__date">{dateRange}</span>}
     </header>

@@ -1,19 +1,25 @@
 - id: temporal-cnn
-  title: "TemporalCNN: CPU-efficient time-series classification"
-  description: "Team project for the GDG on Campus UAM Machine Learning Contest. We trained a 7,352-parameter temporal CNN in PyTorch to classify multichannel time series, used ONNX as a numerical reference, and ran inference natively in C under a single-threaded CPU budget."
+  title: 'TemporalCNN: CPU-efficient time-series classification'
+  description: 'Team project for the GDG on Campus UAM Machine Learning Contest. We trained a 7,352-parameter temporal CNN in PyTorch to classify multichannel time series, used ONNX as a numerical reference, and ran inference natively in C under a single-threaded CPU budget.'
   tags:
     - C
     - Python
     - PyTorch
     - ONNX Runtime
   featured: true
+  es:
+    title: 'TemporalCNN: clasificación eficiente de series temporales en CPU'
+    description: 'Proyecto en equipo para el concurso de aprendizaje automático de GDG on Campus UAM. Entrenamos en PyTorch una CNN temporal de 7352 parámetros para clasificar series temporales multicanal, usamos ONNX como referencia numérica y ejecutamos la inferencia en C nativo con un solo hilo de CPU.'
 
 - id: library-microservices
-  title: "Library REST API"
-  description: "Team coursework for Computer Systems. We built a REST API for a library catalog and loans, split it into two services, and ran it with Docker Compose. Nginx routed requests, MongoDB stored library data, and Redis managed sessions."
+  title: 'Library REST API'
+  description: 'Team coursework for Computer Systems. We built a REST API for a library catalog and loans, split it into two services, and ran it with Docker Compose. Nginx routed requests, MongoDB stored library data, and Redis managed sessions.'
   tags:
     - Python
     - Docker Compose
     - Nginx
     - MongoDB
   featured: true
+  es:
+    title: API REST de biblioteca
+    description: Proyecto en equipo de Sistemas Informáticos. Desarrollamos una API REST para el catálogo y los préstamos de una biblioteca, la dividimos en dos servicios y la ejecutamos con Docker Compose. Nginx enrutaba las peticiones, MongoDB guardaba los datos de la biblioteca y Redis gestionaba las sesiones.

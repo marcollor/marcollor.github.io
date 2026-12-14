@@ -4,6 +4,12 @@
  */
 import Badge from '../ui/Badge.astro';
 import { getCollection } from 'astro:content';
+import { labels, type Language } from '../../utils/language';
+
+interface Props {
+  language: Language;
+}
+const { language } = Astro.props;
 
 const profileEntries = await getCollection('profile');
 const profile = profileEntries[0]?.data;
@@ -13,13 +19,13 @@ const profile = profileEntries[0]?.data;
   profile && (
     <div class="about">
       <div class="about__bio">
-        {profile.bio.map((paragraph: string) => (
+        {(language === 'es' ? profile.es.bio : profile.bio).map((paragraph: string) => (
           <p>{paragraph}</p>
         ))}
       </div>
 
       <div class="about__skills">
-        <h3 class="about__skills-title">Skills & Interests</h3>
+        <h3 class="about__skills-title">{labels[language].skills}</h3>
         <div class="about__skills-list">
           {profile.skills.map((skill: string) => (
             <Badge>{skill}</Badge>

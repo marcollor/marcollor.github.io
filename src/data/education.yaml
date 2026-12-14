@@ -8,3 +8,12 @@
     - Algorithms and data structures
     - Software design and operating systems
     - English B2 (Escuela Oficial de Idiomas)
+  es:
+    degree: Doble Grado
+    field: Matemáticas e Ingeniería Informática
+    description: Estudiante de cuarto curso en la Escuela Politécnica Superior (EPS).
+    details:
+      - Álgebra lineal, probabilidad y métodos numéricos
+      - Algoritmos y estructuras de datos
+      - Diseño de software y sistemas operativos
+      - Inglés B2 (Escuela Oficial de Idiomas)

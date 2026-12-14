@@ -12,8 +12,8 @@ const profile = profileData[0]; // Profile is an array with one entry
 test.describe('Homepage', () => {
   test('loads successfully and shows the hero section', async ({ page }) => {
     await page.goto('/');
-    // The tab's title comes from SITE_TITLE (src/utils/constants.ts), not from profile.yaml
-    await expect(page).toHaveTitle(SITE_TITLE);
+    // The site alias remains in the tab title, not the full name.
+    await expect(page).toHaveTitle(`${SITE_TITLE} · Portfolio`);
 
     // Hero section is visible
     const name = page.locator('h1');
@@ -33,11 +33,7 @@ test.describe('Homepage', () => {
     for (const section of ['experience', 'volunteering', 'posts']) {
       await expect(page.locator('#' + section)).toHaveCount(0);
     }
-    await expect(
-      page.locator(
-        'a[href^="mailto:"], .hero__avatar, .hero__location',
-      ),
-    ).toHaveCount(0);
+    await expect(page.locator('a[href^="mailto:"], .hero__avatar, .hero__location')).toHaveCount(0);
   });
 
   test('shows all profile links in the header without opening the mobile menu', async ({

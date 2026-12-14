@@ -1,0 +1,40 @@
+/* Bruma: mist-green surfaces, teal accents and soft rounded cards. */
+[data-theme='bruma'] {
+  color-scheme: light;
+  --color-bg: #f4f9f7;
+  --color-bg-alt: #e6f2ec;
+  --color-text: #263b35;
+  --color-text-muted: #4a665a;
+  --color-heading: #102e25;
+  --color-card: #fcfffd;
+  --color-card-hover: #ffffff;
+  --color-border: #bcd4c9;
+  --color-nav: rgb(244 249 247 / 92%);
+  --color-accent: #166953;
+  --color-accent-hover: #0c503e;
+  --color-accent-text: #ffffff;
+  --color-accent-subtle: #dfefe6;
+  --shadow-sm: 0 1px 3px rgb(16 46 37 / 5%);
+  --shadow-md: 0 8px 26px rgb(16 46 37 / 7%);
+  --shadow-lg: 0 12px 30px rgb(16 46 37 / 10%);
+  --radius-sm: 0.4rem;
+  --radius-md: 0.65rem;
+  --radius-lg: 1.15rem;
+  --hero-gradient: radial-gradient(ellipse at 18% 0%, #d2e8de 0%, transparent 65%);
+  --card-border-width: 1px;
+  --timeline-color: #9cbfb1;
+  --badge-bg: #dfefe6;
+  --badge-text: #174e3f;
+  --tag-bg: #e5f1eb;
+  --tag-text: #174e3f;
+  --nav-blur: blur(14px);
+}
+
+[data-theme='bruma'] .hero__name,
+[data-theme='bruma'] .section__title {
+  letter-spacing: -0.04em;
+}
+
+[data-theme='bruma'] .card {
+  box-shadow: var(--shadow-sm);
+}

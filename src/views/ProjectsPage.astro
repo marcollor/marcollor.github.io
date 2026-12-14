@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/layout/Section.astro';
+import ProjectsGrid from '../components/portfolio/ProjectsGrid.astro';
+import { labels, type Language } from '../utils/language';
+
+interface Props {
+  language: Language;
+}
+const { language } = Astro.props;
+const t = labels[language];
+---
+
+<BaseLayout
+  language={language}
+  portfolioPage="projects"
+  title={t.projects}
+  description={t.projectsMeta}
+>
+  <Section title={t.projects} subtitle={t.teamProjects}>
+    <ProjectsGrid {language} />
+  </Section>
+</BaseLayout>

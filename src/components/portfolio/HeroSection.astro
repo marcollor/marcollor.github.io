@@ -7,6 +7,13 @@
 import SocialLinks from '../ui/SocialLinks.astro';
 import Button from '../ui/Button.astro';
 import { getCollection } from 'astro:content';
+import { labels, type Language } from '../../utils/language';
+
+interface Props {
+  language: Language;
+}
+const { language } = Astro.props;
+const t = labels[language];
 
 const profileEntries = await getCollection('profile');
 const profile = profileEntries[0]?.data;
@@ -14,9 +21,10 @@ const profile = profileEntries[0]?.data;
 if (!profile) {
   throw new Error('Profile data not found. Check src/data/profile.yaml');
 }
+const copy = language === 'es' ? profile.es : profile;
 ---
 
-<section class="hero" aria-label="Introduction">
+<section class="hero" aria-label={t.introduction}>
   <div class="hero__container">
     <div class="hero__content">
       {/* Decorative gradient background (only visible in Bold theme) */}
@@ -27,7 +35,7 @@ if (!profile) {
           profile.avatar && (
             <img
               src={profile.avatar}
-              alt={`Photo of ${profile.name}`}
+              alt={`${t.photo} ${profile.name}`}
               class="hero__avatar"
               width="96"
               height="96"
@@ -37,8 +45,8 @@ if (!profile) {
         }
 
         <h1 class="hero__name">{profile.name}</h1>
-        <p class="hero__role">{profile.role}</p>
-        <p class="hero__tagline">{profile.tagline}</p>
+        <p class="hero__role">{copy.role}</p>
+        <p class="hero__tagline">{copy.tagline}</p>
 
         {
           profile.location && (
@@ -72,7 +80,7 @@ if (!profile) {
               />
             )
           }
-          <Button href="#about" variant="outline" size="sm"> More about me ↓ </Button>
+          <Button href="#about" variant="outline" size="sm"> {t.more} ↓ </Button>
         </div>
       </div>
     </div>

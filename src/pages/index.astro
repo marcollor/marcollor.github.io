@@ -1,21 +1,5 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Section from '../components/layout/Section.astro';
-import HeroSection from '../components/portfolio/HeroSection.astro';
-import AboutSection from '../components/portfolio/AboutSection.astro';
-import EducationList from '../components/portfolio/EducationList.astro';
-import ProjectsGrid from '../components/portfolio/ProjectsGrid.astro';
+import View from '../views/HomePage.astro';
 ---
 
-<BaseLayout>
-  <HeroSection />
-  <Section id="about" title="About" subtitle="Interests and tools">
-    <AboutSection />
-  </Section>
-  <Section id="education" title="Education">
-    <EducationList />
-  </Section>
-  <Section id="projects" title="Projects" subtitle="Selected work">
-    <ProjectsGrid featured />
-  </Section>
-</BaseLayout>
+<View language="en" />

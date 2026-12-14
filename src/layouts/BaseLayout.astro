@@ -15,20 +15,20 @@
  */
 import Navbar from '../components/layout/Navbar.astro';
 import Footer from '../components/layout/Footer.astro';
-import { SITE_TITLE, SITE_DESCRIPTION, OG_IMAGE, DEFAULT_THEME } from '../utils/constants';
+import ThemeSwitcher from '../components/ui/ThemeSwitcher.astro';
+import { labels, pagePath, type Language, type PortfolioPage } from '../utils/language';
+import { SITE_TITLE, SITE_DESCRIPTION, OG_IMAGE, DEFAULT_THEME, THEMES } from '../utils/constants';
 
 // Import all styles — base + themes
 import '../styles/base.css';
 import '../styles/themes/classic.css';
-import '../styles/themes/bold.css';
-import '../styles/themes/mono.css';
-import '../styles/themes/retro.css';
-import '../styles/themes/futura.css';
-import '../styles/themes/finance.css';
-import '../styles/themes/quant.css';
-import '../styles/themes/math.css';
+import '../styles/themes/tinta.css';
+import '../styles/themes/bruma.css';
+import '../styles/themes/noche.css';
 
 interface Props {
+  language?: Language;
+  portfolioPage?: PortfolioPage;
   title?: string;
   description?: string;
   ogImage?: string;
@@ -36,28 +36,60 @@ interface Props {
 }
 
 const {
+  language = 'en',
+  portfolioPage,
   title = SITE_TITLE,
-  description = SITE_DESCRIPTION,
+  description = language === 'es'
+    ? 'Estudiante de Matemáticas e Ingeniería Informática en la UAM. Me interesan los sistemas informáticos, la computación numérica y el aprendizaje automático.'
+    : SITE_DESCRIPTION,
   ogImage = OG_IMAGE,
-  canonicalURL = Astro.url.href,
+  canonicalURL,
 } = Astro.props;
 
-const pageTitle = title === SITE_TITLE ? title : `${title} | ${SITE_TITLE.split('—')[0].trim()}`;
+const origin = Astro.site ?? Astro.url;
+const canonical =
+  canonicalURL ??
+  (portfolioPage ? new URL(pagePath(language, portfolioPage), origin).href : Astro.url.href);
+const allowedThemes = THEMES.map(({ id }) => id);
+const pageTitle =
+  portfolioPage === 'home'
+    ? `${SITE_TITLE} · ${language === 'es' ? 'Portafolio' : 'Portfolio'}`
+    : title === SITE_TITLE
+      ? title
+      : `${title} · ${SITE_TITLE}`;
 ---
 
 <!doctype html>
-<html lang="en" data-theme={DEFAULT_THEME}>
+<html lang={language} data-theme={DEFAULT_THEME}>
   <head>
     <meta charset="utf-8" />
+    <script is:inline define:vars={{ allowedThemes }}>
+      try {
+        const saved = sessionStorage.getItem('portfolio-theme-preview');
+        if (saved && allowedThemes.includes(saved)) document.documentElement.dataset.theme = saved;
+      } catch {
+        // The default theme works even when browser storage is unavailable.
+      }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
     {/* ─── SEO ─── */}
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalURL} />
+    <link rel="canonical" href={canonical} />
+    {
+      portfolioPage &&
+        (['en', 'es', 'x-default'] as const).map((lang) => (
+          <link
+            rel="alternate"
+            hreflang={lang}
+            href={new URL(pagePath(lang === 'es' ? 'es' : 'en', portfolioPage), origin).href}
+          />
+        ))
+    }
 
     {/* ─── Favicon ─── */}
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
 
     {/* ─── Open Graph ─── */}
     <meta property="og:type" content="website" />
@@ -68,7 +100,7 @@ const pageTitle = title === SITE_TITLE ? title : `${title} | ${SITE_TITLE.split(
         <meta property="og:image" content={new URL(ogImage, Astro.site ?? Astro.url).href} />
       )
     }
-    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:url" content={canonical} />
 
     {/* ─── Twitter Card ─── */}
     <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
@@ -93,14 +125,15 @@ const pageTitle = title === SITE_TITLE ? title : `${title} | ${SITE_TITLE.split(
 
   <body>
     {/* ─── Skip to content (accessibility) ─── */}
-    <a href="#main-content" class="skip-to-content">Skip to content</a>
+    <a href="#main-content" class="skip-to-content">{labels[language].skip}</a>
 
-    <Navbar />
+    <Navbar {language} {portfolioPage} />
+    <ThemeSwitcher {language} />
 
     <main id="main-content">
       <slot />
     </main>
 
-    <Footer />
+    <Footer {language} />
   </body>
 </html>

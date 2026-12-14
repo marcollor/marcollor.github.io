@@ -8,12 +8,14 @@
  */
 import ProjectCard from './ProjectCard.astro';
 import { getCollection } from 'astro:content';
+import type { Language } from '../../utils/language';
 
 interface Props {
   featured?: boolean;
+  language: Language;
 }
 
-const { featured = false } = Astro.props;
+const { featured = false, language } = Astro.props;
 
 const allProjects = await getCollection('projects');
 const items = featured ? allProjects.filter((p) => p.data.featured) : allProjects;
@@ -23,8 +25,9 @@ const items = featured ? allProjects.filter((p) => p.data.featured) : allProject
   {
     items.map((project) => (
       <ProjectCard
-        title={project.data.title}
-        description={project.data.description}
+        title={language === 'es' ? project.data.es.title : project.data.title}
+        description={language === 'es' ? project.data.es.description : project.data.description}
+        {language}
         tags={project.data.tags}
         url={project.data.url}
         repo={project.data.repo}
