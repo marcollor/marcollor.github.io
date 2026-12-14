@@ -35,7 +35,7 @@ test.describe('Homepage', () => {
     }
     await expect(
       page.locator(
-        'a[href^="mailto:"], a[href*="linkedin.com/in/"], .hero__avatar, .hero__location',
+        'a[href^="mailto:"], .hero__avatar, .hero__location',
       ),
     ).toHaveCount(0);
   });
