@@ -6,7 +6,6 @@
  * - HTML document structure
  * - SEO meta tags (title, description, Open Graph, Twitter Cards)
  * - CSS imports (base + all themes)
- * - Anti-FOUC theme initialization script
  * - Navbar and Footer
  *
  * Every page should use this layout:
@@ -88,16 +87,6 @@ const pageTitle = title === SITE_TITLE ? title : `${title} | ${SITE_TITLE.split(
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-
-    {/* DEFAULT_THEME comes from src/utils/constants.ts */}
-    <script is:inline define:vars={{ DEFAULT_THEME }}>
-      (function () {
-        const STORAGE_KEY = 'portfolio-theme';
-        const params = new URLSearchParams(window.location.search);
-        const theme = params.get('theme') || localStorage.getItem(STORAGE_KEY) || DEFAULT_THEME;
-        document.documentElement.setAttribute('data-theme', theme);
-      })();
-    </script>
 
     <meta name="generator" content={Astro.generator} />
   </head>
