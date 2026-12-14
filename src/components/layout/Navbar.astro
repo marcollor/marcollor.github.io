@@ -29,6 +29,15 @@ const currentPath = Astro.url.pathname;
       </button>
     </div>
 
+    <ul class="navbar__references" aria-label="Profile links">
+      <li>
+        <a class="navbar__reference navbar__reference--cv" href="/curriculum.pdf" lang="es"
+          >Currículum</a>
+      </li>
+      <li><a class="navbar__reference" href="https://linkedin.com/in/marcollor">LinkedIn</a></li>
+      <li><a class="navbar__reference" href="https://github.com/marcollor">GitHub</a></li>
+    </ul>
+
     <div class="navbar__menu" id="nav-menu">
       <ul class="navbar__links">
         {
@@ -93,12 +102,44 @@ const currentPath = Astro.url.pathname;
     color: var(--color-accent);
   }
 
+  .navbar__references {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2xs);
+    list-style: none;
+    order: 2;
+  }
+
+  .navbar__reference {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.25rem;
+    padding: 0.25em 0.65em;
+    border-radius: var(--radius-md);
+    color: var(--color-text);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .navbar__reference--cv {
+    color: var(--color-accent);
+    background: var(--color-accent-subtle);
+  }
+
+  .navbar__reference:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
   /* Desktop menu */
   .navbar__menu {
     display: flex;
     align-items: center;
     gap: var(--space-lg);
-    order: 2;
+    order: 3;
     margin-left: auto;
   }
 
@@ -115,9 +156,12 @@ const currentPath = Astro.url.pathname;
 
     .navbar__menu {
       display: flex !important; /* Ensure menu is visible on tablet/desktop */
-      order: 2;
+      order: 3;
     }
 
+    .navbar__references {
+      margin-inline-start: var(--space-sm);
+    }
   }
 
   @media (min-width: 1000px) {
@@ -231,6 +275,10 @@ const currentPath = Astro.url.pathname;
 
     .navbar__toggle {
       display: flex;
+    }
+
+    .navbar__references {
+      padding-block-start: var(--space-2xs);
     }
 
     .navbar__menu {

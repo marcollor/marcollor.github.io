@@ -40,6 +40,27 @@ test.describe('Homepage', () => {
     ).toHaveCount(0);
   });
 
+  test('shows all profile links in the header without opening the mobile menu', async ({
+    page,
+    request,
+  }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto('/');
+    const shortcuts = page.getByRole('list', { name: 'Profile links' });
+    const resume = shortcuts.getByRole('link', { name: 'Currículum', exact: true });
+    const linkedin = shortcuts.getByRole('link', { name: 'LinkedIn', exact: true });
+    const github = shortcuts.getByRole('link', { name: 'GitHub', exact: true });
+    await expect(resume).toBeVisible();
+    await expect(linkedin).toBeVisible();
+    await expect(github).toBeVisible();
+    await expect(resume).toHaveAttribute('href', '/curriculum.pdf');
+    await expect(linkedin).toHaveAttribute('href', 'https://linkedin.com/in/marcollor');
+    await expect(github).toHaveAttribute('href', 'https://github.com/marcollor');
+    const pdf = await request.get('/curriculum.pdf');
+    expect(pdf.ok()).toBe(true);
+    expect((await pdf.body()).subarray(0, 5).toString()).toBe('%PDF-');
+  });
+
   test('navigation links work', async ({ page }) => {
     // The first link of the navbar that leaves the home page, whatever NAV_LINKS has
     const link = NAV_LINKS.find((l) => l.href !== '/');
