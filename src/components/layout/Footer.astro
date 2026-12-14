@@ -4,6 +4,7 @@
  */
 import SocialLinks from '../ui/SocialLinks.astro';
 import { getCollection } from 'astro:content';
+import { SITE_TITLE } from '../../utils/constants';
 
 const profileEntries = await getCollection('profile');
 const profile = profileEntries[0]?.data;
@@ -15,7 +16,7 @@ const year = new Date().getFullYear();
     <div class="footer__left">
       <p class="footer__copyright">
         &copy; {year}
-        {profile?.name ?? 'Portfolio'}. All rights reserved.
+        {SITE_TITLE.split('—')[0].trim()}. All rights reserved.
       </p>
       <p class="footer__built">
         Built with <a href="https://astro.build" target="_blank" rel="noopener noreferrer">Astro</a>

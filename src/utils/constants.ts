@@ -5,7 +5,7 @@
  *     These are used by the Navbar, Footer, SEO meta tags, etc.
  */
 
-export const SITE_TITLE = 'marcollor — Portfolio';
+export const SITE_TITLE = 'Marco L';
 export const SITE_DESCRIPTION =
   'Mathematics and Computer Engineering student at UAM. Interested in software systems, numerical computing, and machine learning.';
 
